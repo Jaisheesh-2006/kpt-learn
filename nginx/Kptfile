@@ -1,0 +1,33 @@
+apiVersion: kpt.dev/v1
+kind: Kptfile
+metadata:
+  name: nginx
+  labels:
+    env: dev
+upstream:
+  type: git
+  git:
+    repo: https://github.com/kptdev/kpt
+    directory: /package-examples/nginx
+    ref: v1.0.0-beta.59
+  updateStrategy: resource-merge
+upstreamLock:
+  type: git
+  git:
+    repo: https://github.com/kptdev/kpt
+    directory: /package-examples/nginx
+    ref: v1.0.0-beta.59
+    commit: 64012864bb011869d7a8021a69720a3512e31de9
+info:
+  emails:
+    - kpt-team@google.com
+  description: This is an example nginx package.
+pipeline:
+  validators:
+    - image: ghcr.io/kptdev/krm-functions-catalog/kubeconform:latest
+      configMap:
+        strict: "true"
+  mutators:
+    - image: ghcr.io/kptdev/krm-functions-catalog/set-labels:latest
+      configMap:
+        env: dev

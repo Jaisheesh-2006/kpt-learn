@@ -1,0 +1,7 @@
+apiVersion: kpt.dev/v1alpha1
+kind: ResourceGroup
+metadata:
+  name: inventory-49283690
+  namespace: default
+  labels:
+    cli-utils.sigs.k8s.io/inventory-id: be4dc63d194594562fc8b5d97a159d8d53d73d15-1768671681950008762
